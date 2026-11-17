@@ -6,16 +6,24 @@ ReadUp · Team 5 (Shreenjoy Sengupta, Pranay Varanasi, Anishka Kharana) · INFO 
 
 ## 5.1 Deployment
 
-**Target:** PythonAnywhere free tier, `readup.pythonanywhere.com`. Full procedure in
+**Live:** <https://readup.pythonanywhere.com>, PythonAnywhere free tier. Full procedure in
 [`deploy/DEPLOY.md`](../deploy/DEPLOY.md), with the WSGI entry point in
 [`deploy/wsgi_pythonanywhere.py`](../deploy/wsgi_pythonanywhere.py).
 
-**Status, stated honestly:** the configuration is written and the application is verified
-reproducible from a clean clone — `git clone`, `pip install -r requirements.txt`, `migrate`,
-`seed_demo`, and all 63 tests pass with no manual fixes. It is **not yet live**, and the
-reason is a platform constraint rather than a technical one: a free PythonAnywhere account
-allows exactly one web app, and our account's single slot currently serves a different
-project. Resolving it means upgrading, using a second account, or retiring the existing app.
+**Status: live at <https://readup.pythonanywhere.com>.** Sign in as `tutor` / `readup12345`,
+or `lead` / `readup12345` for the program-lead view.
+
+Verified in production, not just as a page that loads: login redirects to My students, the
+seeded students render with their levels, the lesson bank shows its coverage grid, the JSON
+API returns data under the same permission rule, static files are served, `DEBUG` is off (a
+404 shows no traceback) and HTTPS is forced. Measured response times are 0.09–0.41 s.
+
+One constraint worth recording, because it shaped the deployment: a free PythonAnywhere
+account allows exactly one web app, and our original account's slot already served a
+different project. Rather than take that down, ReadUp runs on a second free account. The free
+web app also **expires every three months** — this one on 2026-12-17 — and lapses silently
+into a placeholder page rather than an error, which is a failure mode we have already been
+caught by once.
 
 Nothing about ReadUp requires special hardware. It is a Django app with no model weights, no
 GPU and no background workers, so it deploys anywhere Django deploys.

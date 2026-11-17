@@ -8,6 +8,9 @@ Pace ≈ 145 wpm. Total ≈ 545 spoken words, which leaves room to breathe.
 
 ## Before you record
 
+**Live site: <https://readup.pythonanywhere.com>** (`tutor` / `readup12345`). Demo from the
+deployed site if the wifi is reliable; run locally if it is not.
+
 1. `python manage.py migrate && python manage.py seed_demo && python manage.py runserver`
 2. Sign in as `tutor` / `readup12345`. **Run one full session first** so the demo data looks
    lived-in and so you know which answers are correct.
@@ -129,8 +132,8 @@ Pace ≈ 145 wpm. Total ≈ 545 spoken words, which leaves room to breathe.
 > check, and we should say that plainly rather than claim the AI handles it.
 >
 > So the next thing we build is a flag-this-translation control, so the tutors who *do* read
-> Bengali and Gujarati can correct the bank for everyone. After that, deployment and the audio
-> playback button that's in our wireframes and isn't built yet."
+> Bengali and Gujarati can correct the bank for everyone. After that, the audio playback button
+> that's in our wireframes and isn't built yet."
 
 ## 6. Conclusion — 3:50–4:00 (5 pts)
 

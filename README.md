@@ -11,6 +11,9 @@ Built for INFO 490 (Project 2) by Team 5 — Shreenjoy Sengupta, Pranay Varanasi
 Anishka Kharana — with [Informed Empowerment](https://informedempowerment.org) as the pilot
 partner.
 
+**Live: <https://readup.pythonanywhere.com>** — sign in as `tutor` / `readup12345`, or
+`lead` / `readup12345` to see the program-lead view.
+
 **Tutors hold the accounts. Children never sign up, never type personal information, and only
 ever see the practice screen.**
 

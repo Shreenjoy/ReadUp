@@ -13,7 +13,7 @@ import sys
 
 import environ
 
-PROJECT_ROOT = "/home/joys3/readup"          # change if the clone lives elsewhere
+PROJECT_ROOT = "/home/readup/readup"          # change if the clone lives elsewhere
 
 if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)

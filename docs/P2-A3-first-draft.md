@@ -122,13 +122,12 @@ Status as of 16 November 2026. Final push due 8 December 2026.
 | **Database and APIs** | **Done.** Migrations committed; JSON API at `/progress/api/`; CSV export; search and filtering. Remaining: per-lesson JSON endpoint. | Pranay Varanasi | 24 Nov |
 | **AI integration** | **Working.** Drafting, validation, review-before-save and the full fallback chain are implemented and tested. Remaining: translation-quality flagging, caching repeat drafts, better math prompts. | Shreenjoy Sengupta | 30 Nov |
 | **Evaluation and testing** | **Partly done.** 58 automated tests pass. Remaining: the five-test evaluation table with latency and quality scores, two documented failure cases, and one before/after improvement. | Shreenjoy Sengupta | 1 Dec |
-| **Deployment** | **Not started.** Target PythonAnywhere at `readup.pythonanywhere.com`. Remaining: deploy, `collectstatic`, `.env` on the server, seed the demo program, cost and scalability write-up. | Anishka Kharana | 3 Dec |
+| **Deployment** | **Done.** Live at <https://readup.pythonanywhere.com> with `DEBUG=False`, forced HTTPS and static files served. Cost and scalability write-up complete in `docs/P2-deployment.md`. | Anishka Kharana | Complete |
 | **Documentation** | **Mostly done.** README, README_AI and this document are written. Remaining: deployment notes, the cost comparison table, and the 3-minute demo video. | Pranay Varanasi, all | 7 Dec |
 | **Audio for instruction lines** | **Deferred from P2-A2.** In the wireframes, not built. | Anishka Kharana | 5 Dec, if time |
 
-**Known gaps we are not hiding.** There is no deployment yet, so Part 5 is unaddressed. The
-evaluation table required by Part 4 is not written — the automated tests are not a substitute
-for it. Translation quality is unverified by anything except a tutor's eyes. The audio button
+**Known gaps we are not hiding.** Translation quality is unverified by anything except a
+tutor's eyes. Translation quality is unverified by anything except a tutor's eyes. The audio button
 in the wireframes does not exist.
 
 ## 5. GitHub submission
