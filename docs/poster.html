@@ -1,0 +1,357 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ReadUp poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: 22in 36in; margin: 0; }
+  :root{
+    --ink:#16241D; --paper:#FBF9F3; --green:#1B6B50; --green-d:#0F3528;
+    --amber:#B8690F; --muted:#51635A; --rule:#CFD9D2; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{width:22in; height:36in; background:var(--paper); color:var(--ink);
+       font-family:'Nunito Sans',Helvetica,Arial,sans-serif; overflow:hidden}
+  .pad{padding:0.4in 0.55in 0.4in}
+
+  /* ---------- header ---------- */
+  header{background:var(--green-d); color:#fff; padding:0.4in 0.6in 0.34in}
+  h1{font-family:'Domine',Georgia,serif; font-size:132px; line-height:1.0; letter-spacing:-1px}
+  .tag{font-size:40px; font-weight:300; color:#A9D9C4; margin-top:8px}
+  .team{margin-top:20px; font-size:25px; color:#CFE6DB; display:flex; gap:36px; flex-wrap:wrap}
+  .team b{font-weight:700; color:#fff}
+  .course{position:absolute; top:0.55in; right:0.6in; text-align:right; font-size:25px; color:#A9D9C4}
+  header{position:relative}
+
+  /* ---------- columns ---------- */
+  .cols{display:flex; gap:0.38in; margin-top:0.3in}
+  .col{flex:1; display:flex; flex-direction:column; gap:0.24in}
+
+  section{background:var(--card); border:3px solid var(--rule); border-radius:16px; padding:0.24in 0.28in}
+  h2{font-family:'Domine',Georgia,serif; font-size:48px; color:var(--green);
+     border-bottom:5px solid var(--green); padding-bottom:9px; margin-bottom:16px}
+  h2 .n{display:inline-block; background:var(--green); color:#fff; border-radius:9px;
+        padding:1px 14px; margin-right:12px; font-size:38px; vertical-align:3px}
+  h3{font-size:28px; margin:11px 0 6px; color:var(--green-d)}
+  p,li{font-size:24px; line-height:1.36}
+  ul{margin-left:28px} li{margin-bottom:7px}
+  .lead{font-size:27px; line-height:1.34}
+  b,strong{font-weight:700}
+  .muted{color:var(--muted)}
+  .small{font-size:21px; line-height:1.32; color:var(--muted)}
+  .hl{background:#E4F1EA; border-left:9px solid var(--green); padding:11px 15px; border-radius:0 10px 10px 0; margin-top:11px}
+  .warnbox{background:#FCF1E0; border-left:9px solid var(--amber); padding:11px 15px; border-radius:0 10px 10px 0; margin-top:11px}
+
+  table{width:100%; border-collapse:collapse; margin-top:10px; font-size:21px}
+  th{background:#E4F1EA; text-align:left; font-weight:700; padding:7px 9px; border:2px solid var(--rule)}
+  td{padding:6px 9px; border:2px solid var(--rule)}
+  td.num{text-align:right; font-variant-numeric:tabular-nums}
+  .ok{color:var(--green); font-weight:700} .bad{color:var(--amber); font-weight:700}
+
+  .kv{display:flex; gap:0.18in; margin-top:11px}
+  .kv div{flex:1; background:#F2F7F4; border-radius:12px; padding:11px; text-align:center}
+  .kv .big{font-family:'Domine',serif; font-size:54px; color:var(--green); line-height:1}
+  .kv .lbl{font-size:20px; color:var(--muted); margin-top:5px; line-height:1.25}
+
+  .band{margin-top:0.24in}
+  .shots{display:flex; gap:0.3in; margin-top:4px}
+  .shots figure{flex:1; min-width:0}
+  .shots img{width:100%; height:2.9in; object-fit:cover; object-position:top left;
+             border:3px solid var(--rule); border-radius:10px; display:block}
+  .shots figcaption{font-size:21px; line-height:1.3; color:var(--muted); margin-top:9px}
+  .shots figcaption b{color:var(--ink)}
+
+  footer{position:absolute; bottom:0; left:0; right:0; background:var(--green-d); color:#fff;
+         padding:0.26in 0.6in; display:flex; align-items:center; gap:0.5in}
+  footer .qr{background:#fff; padding:9px; border-radius:10px; width:1.45in; height:1.45in}
+  footer .qr svg{width:100%; height:100%}
+  footer .lab{font-size:24px; color:#CFE6DB; line-height:1.35}
+  footer .lab b{color:#fff; font-size:27px}
+</style></head><body>
+
+<header>
+  <div class="course">INFO 490 &middot; Project 2 &middot; Team 5<br>Fall 2026</div>
+  <h1>ReadUp</h1>
+  <div class="tag">Adaptive reading &amp; math practice that fits every child &mdash; built for volunteer tutors</div>
+  <div class="team">
+    <span><b>Shreenjoy Sengupta</b> joys3@illinois.edu</span>
+    <span><b>Pranay Varanasi</b> pranayv3@illinois.edu</span>
+    <span><b>Anishka Kharana</b> [NETID]@illinois.edu</span>
+  </div>
+</header>
+
+<div class="pad" style="padding-bottom:2.1in">
+<div class="cols">
+
+<!-- ================= LEFT ================= -->
+<div class="col">
+
+<section>
+  <h2><span class="n">1</span>Problem &amp; Motivation</h2>
+  <p class="lead">One-to-one tutoring is among the most effective things in education. Almost nobody can afford it at scale.</p>
+  <ul>
+    <li><b>Volunteers fill the gap</b> &mdash; but work from paper worksheets and keep notes in their heads.</li>
+    <li><b>History is lost</b> when a child changes tutor. Everything that tutor learned goes with them.</li>
+    <li><b>The fit is wrong.</b> Too hard and a seven-year-old gives up; too easy and the session is wasted.</li>
+    <li><b>A second barrier:</b> children learning English hit the instructions before they reach the question.</li>
+  </ul>
+  <div class="hl">
+    <b>Our solution.</b> Practice that adjusts itself as a child answers, instructions in the child's
+    home language, and a record that survives a change of tutor.
+    <span class="muted">Pilot partner: Informed Empowerment, teaching English free to children aged 7&ndash;13
+    who speak Bengali, Hindi, Urdu or Gujarati.</span>
+  </div>
+  <div class="kv">
+    <div><div class="big">4</div><div class="lbl">home languages</div></div>
+    <div><div class="big">0</div><div class="lbl">child accounts,<br>by design</div></div>
+    <div><div class="big">7&ndash;13</div><div class="lbl">ages served</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>System Architecture</h2>
+  <p class="small">Django 5.2 &middot; four apps &middot; seven models &middot; SQLite &middot; deployed on PythonAnywhere</p>
+
+  <h3>The practice loop &mdash; no model on the child's path</h3>
+  <svg viewBox="0 0 980 300" style="width:100%; height:auto; margin-top:8px" aria-label="Practice loop: child answers, Django view records the attempt, the adaptive engine decides the next level, a question is drawn from the lesson bank.">
+    <defs><marker id="a" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L11,4 L0,8 z" fill="#1B6B50"/></marker></defs>
+    <g font-family="Nunito Sans" font-size="21">
+      <rect x="4" y="112" width="166" height="80" rx="12" fill="#E4F1EA" stroke="#1B6B50" stroke-width="3"/>
+      <text x="87" y="142" text-anchor="middle" font-weight="700">Child taps</text>
+      <text x="87" y="168" text-anchor="middle" fill="#51635A">1 of 4 answers</text>
+
+      <rect x="214" y="112" width="178" height="80" rx="12" fill="#fff" stroke="#16241D" stroke-width="3"/>
+      <text x="303" y="142" text-anchor="middle" font-weight="700">Django view</text>
+      <text x="303" y="168" text-anchor="middle" fill="#51635A">writes Attempt</text>
+
+      <rect x="430" y="88" width="212" height="128" rx="12" fill="#1B6B50" stroke="#0F3528" stroke-width="3"/>
+      <text x="536" y="124" text-anchor="middle" fill="#fff" font-weight="700">Adaptive engine</text>
+      <text x="536" y="156" text-anchor="middle" fill="#CFE6DB" font-size="19">3 right &rarr; level up</text>
+      <text x="536" y="182" text-anchor="middle" fill="#CFE6DB" font-size="19">2 wrong &rarr; level down</text>
+
+      <rect x="676" y="112" width="186" height="80" rx="12" fill="#fff" stroke="#16241D" stroke-width="3"/>
+      <text x="769" y="142" text-anchor="middle" font-weight="700">Lesson bank</text>
+      <text x="769" y="168" text-anchor="middle" fill="#51635A">question at level</text>
+
+      <line x1="172" y1="152" x2="208" y2="152" stroke="#1B6B50" stroke-width="4" marker-end="url(#a)"/>
+      <line x1="394" y1="152" x2="424" y2="152" stroke="#1B6B50" stroke-width="4" marker-end="url(#a)"/>
+      <line x1="644" y1="152" x2="670" y2="152" stroke="#1B6B50" stroke-width="4" marker-end="url(#a)"/>
+      <path d="M862,152 L910,152 L910,52 L87,52 L87,106" fill="none" stroke="#1B6B50" stroke-width="4" marker-end="url(#a)"/>
+      <text x="498" y="40" text-anchor="middle" fill="#51635A" font-size="20">next question &mdash; 2.4 ms, entirely in-database</text>
+
+      <rect x="214" y="228" width="418" height="56" rx="10" fill="#F2F7F4" stroke="#CFD9D2" stroke-width="2"/>
+      <text x="423" y="262" text-anchor="middle" font-size="20" fill="#51635A">Attempt stores level asked + level moved to &rarr; adaptation is auditable</text>
+    </g>
+  </svg>
+
+  <h3 style="margin-top:20px">AI integration &mdash; lesson authoring, off the child's path</h3>
+  <svg viewBox="0 0 980 260" style="width:100%; height:auto; margin-top:8px" aria-label="AI flow: tutor pastes a passage, it is validated, sent to a hosted Llama model, structurally validated, reviewed by the tutor, then saved to the lesson bank.">
+    <defs><marker id="b" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto">
+      <path d="M0,0 L11,4 L0,8 z" fill="#B8690F"/></marker></defs>
+    <g font-family="Nunito Sans" font-size="20">
+      <rect x="4" y="26" width="150" height="74" rx="11" fill="#FCF1E0" stroke="#B8690F" stroke-width="3"/>
+      <text x="79" y="56" text-anchor="middle" font-weight="700">Tutor pastes</text>
+      <text x="79" y="80" text-anchor="middle" fill="#51635A">a passage</text>
+
+      <rect x="188" y="26" width="158" height="74" rx="11" fill="#fff" stroke="#16241D" stroke-width="3"/>
+      <text x="267" y="50" text-anchor="middle" font-weight="700">Preprocess</text>
+      <text x="267" y="72" text-anchor="middle" font-size="18" fill="#51635A">length check +</text>
+      <text x="267" y="92" text-anchor="middle" font-size="18" fill="#51635A">readability prior</text>
+
+      <rect x="372" y="16" width="202" height="94" rx="11" fill="#16241D" stroke="#16241D" stroke-width="3"/>
+      <text x="473" y="46" text-anchor="middle" fill="#fff" font-weight="700" font-size="19">Llama 3.3 70B</text>
+      <text x="473" y="72" text-anchor="middle" fill="#A9D9C4" font-size="15">hosted API &middot; JSON mode</text>
+      <text x="473" y="96" text-anchor="middle" fill="#A9D9C4" font-size="17">2&ndash;6 s</text>
+
+      <rect x="600" y="26" width="166" height="74" rx="11" fill="#fff" stroke="#16241D" stroke-width="3"/>
+      <text x="683" y="50" text-anchor="middle" font-weight="700">Validate</text>
+      <text x="683" y="72" text-anchor="middle" font-size="18" fill="#51635A">4 choices, exactly</text>
+      <text x="683" y="92" text-anchor="middle" font-size="18" fill="#51635A">1 correct, else drop</text>
+
+      <rect x="800" y="20" width="176" height="86" rx="11" fill="#E4F1EA" stroke="#1B6B50" stroke-width="4"/>
+      <text x="888" y="50" text-anchor="middle" font-weight="700">Tutor reviews</text>
+      <text x="888" y="74" text-anchor="middle" font-size="18" fill="#1B6B50">edits before save</text>
+      <text x="888" y="94" text-anchor="middle" font-size="18" fill="#1B6B50">&mdash; always</text>
+
+      <line x1="156" y1="63" x2="182" y2="63" stroke="#B8690F" stroke-width="4" marker-end="url(#b)"/>
+      <line x1="348" y1="63" x2="366" y2="63" stroke="#B8690F" stroke-width="4" marker-end="url(#b)"/>
+      <line x1="576" y1="63" x2="594" y2="63" stroke="#B8690F" stroke-width="4" marker-end="url(#b)"/>
+      <line x1="768" y1="63" x2="794" y2="63" stroke="#B8690F" stroke-width="4" marker-end="url(#b)"/>
+      <path d="M888,112 L888,172 L560,172 L560,200" fill="none" stroke="#1B6B50" stroke-width="4" marker-end="url(#a)"/>
+      <rect x="418" y="200" width="300" height="50" rx="10" fill="#1B6B50"/>
+      <text x="568" y="231" text-anchor="middle" fill="#fff" font-weight="700" font-size="20">Lesson bank &rarr; feeds the engine</text>
+
+      <rect x="4" y="150" width="382" height="100" rx="10" fill="#FCF1E0" stroke="#B8690F" stroke-width="2"/>
+      <text x="18" y="178" font-size="19" font-weight="700" fill="#B8690F">Every failure degrades, never errors</text>
+      <text x="18" y="202" font-size="18" fill="#51635A">timeout &middot; network &middot; bad JSON &middot; no key</text>
+      <text x="18" y="224" font-size="18" fill="#51635A">&rarr; rule-based draft, labelled on screen</text>
+      <text x="18" y="244" font-size="18" fill="#51635A">No child data ever leaves the server.</text>
+    </g>
+  </svg>
+
+  <div class="hl" style="margin-top:16px">
+    <b>Why hosted, not local.</b> Our tier allows <b>100 CPU-seconds/day for the whole account</b>.
+    A local 2B model costs seconds per generation &mdash; lesson drafting alone would exhaust the day's
+    budget in a few dozen lessons and take the site down for the child mid-session.
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Key Results</h2>
+  <ul>
+    <li><b>Keeping AI off the child's path is what makes it usable.</b> A practice page answers in
+      <b>2.4 ms</b> because it is two indexed queries; the model is only ever invoked while an
+      <i>adult</i> waits. The same feature inside a session would be unusable.</li>
+    <li><b>The deployment constraint dictated the architecture.</b> 100 CPU-seconds/day makes a local
+      model impossible, so AI runs hosted &mdash; acceptable only because <b>no child data is ever sent</b>.</li>
+    <li><b>Evaluation found a real defect, not a confirmation.</b> With no L5&ndash;L6 content, a child who
+      earned level 5 was served a level 4 question <i>while the header read "Level 5"</i>. Silent and slow.
+      Fixed with <b>no migration</b> &mdash; both facts were already stored and simply never compared.</li>
+    <li><b>Deriving beats storing.</b> A child's level is computed from attempt history, so the dashboard
+      and the engine cannot disagree about the same child.</li>
+  </ul>
+</section>
+
+</div>
+
+<!-- ================= RIGHT ================= -->
+<div class="col">
+
+<section>
+  <h2><span class="n">3</span>Evaluation &amp; Analytics</h2>
+  <p class="small">Measured against the running application through the real request path, reproducible with
+  <b>python manage.py evaluate</b>. Latency is the median of five runs.</p>
+
+  <h3>Where the time actually goes</h3>
+  <svg viewBox="0 0 980 250" style="width:100%; height:auto" aria-label="Log-scale bar chart: adaptive decision 2.2 ms, practice page 2.4 ms, dashboard 1.6 ms, AI lesson drafting 2000 to 6000 ms.">
+    <g font-family="Nunito Sans" font-size="21">
+      <line x1="300" y1="14" x2="300" y2="196" stroke="#CFD9D2" stroke-width="2"/>
+      <line x1="470" y1="14" x2="470" y2="196" stroke="#CFD9D2" stroke-width="2"/>
+      <line x1="640" y1="14" x2="640" y2="196" stroke="#CFD9D2" stroke-width="2"/>
+      <line x1="810" y1="14" x2="810" y2="196" stroke="#CFD9D2" stroke-width="2"/>
+
+      <text x="292" y="28" text-anchor="middle" font-size="17" fill="#51635A">1 ms</text>
+      <text x="470" y="28" text-anchor="middle" font-size="17" fill="#51635A">10 ms</text>
+      <text x="640" y="28" text-anchor="middle" font-size="17" fill="#51635A">100 ms</text>
+      <text x="810" y="28" text-anchor="middle" font-size="17" fill="#51635A">1 s</text>
+
+      <text x="286" y="64" text-anchor="end" font-weight="700">Dashboard</text>
+      <rect x="300" y="44" width="36" height="26" fill="#1B6B50"/><text x="346" y="64" font-size="19" fill="#51635A">1.6 ms</text>
+      <text x="286" y="104" text-anchor="end" font-weight="700">Adaptive decision</text>
+      <rect x="300" y="84" width="58" height="26" fill="#1B6B50"/><text x="368" y="104" font-size="19" fill="#51635A">2.2 ms</text>
+      <text x="286" y="144" text-anchor="end" font-weight="700">Practice page</text>
+      <rect x="300" y="124" width="64" height="26" fill="#1B6B50"/><text x="374" y="144" font-size="19" fill="#51635A">2.4 ms</text>
+      <text x="286" y="184" text-anchor="end" font-weight="700" fill="#B8690F">AI lesson draft</text>
+      <rect x="300" y="164" width="632" height="26" fill="#B8690F"/><text x="616" y="183" font-size="18" fill="#fff" font-weight="700">2&ndash;6 s &mdash; a tutor waits, never the child</text>
+
+      <text x="300" y="228" font-size="19" fill="#51635A">Log scale. The child's wait is three orders of magnitude below the model's.</text>
+    </g>
+  </svg>
+
+  <h3 style="margin-top:18px">Lesson-bank coverage &mdash; the gap that caused a real bug</h3>
+  <svg viewBox="0 0 980 190" style="width:100%; height:auto" aria-label="Coverage chart: reading and math each have two questions at levels 1 to 4 and zero at levels 5 and 6.">
+    <g font-family="Nunito Sans" font-size="21">
+      <text x="110" y="62" text-anchor="end" font-weight="700">Reading</text>
+      <text x="110" y="122" text-anchor="end" font-weight="700">Math</text>
+      <g>
+        <!-- levels 1-6, two rows -->
+        <rect x="130" y="36" width="128" height="36" fill="#1B6B50"/><text x="194" y="61" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="266" y="36" width="128" height="36" fill="#1B6B50"/><text x="330" y="61" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="402" y="36" width="128" height="36" fill="#1B6B50"/><text x="466" y="61" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="538" y="36" width="128" height="36" fill="#1B6B50"/><text x="602" y="61" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="674" y="36" width="128" height="36" fill="#FCF1E0" stroke="#B8690F" stroke-width="3"/><text x="738" y="61" text-anchor="middle" fill="#B8690F" font-weight="700">0</text>
+        <rect x="810" y="36" width="128" height="36" fill="#FCF1E0" stroke="#B8690F" stroke-width="3"/><text x="874" y="61" text-anchor="middle" fill="#B8690F" font-weight="700">0</text>
+
+        <rect x="130" y="96" width="128" height="36" fill="#1B6B50"/><text x="194" y="121" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="266" y="96" width="128" height="36" fill="#1B6B50"/><text x="330" y="121" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="402" y="96" width="128" height="36" fill="#1B6B50"/><text x="466" y="121" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="538" y="96" width="128" height="36" fill="#1B6B50"/><text x="602" y="121" text-anchor="middle" fill="#fff" font-weight="700">2</text>
+        <rect x="674" y="96" width="128" height="36" fill="#FCF1E0" stroke="#B8690F" stroke-width="3"/><text x="738" y="121" text-anchor="middle" fill="#B8690F" font-weight="700">0</text>
+        <rect x="810" y="96" width="128" height="36" fill="#FCF1E0" stroke="#B8690F" stroke-width="3"/><text x="874" y="121" text-anchor="middle" fill="#B8690F" font-weight="700">0</text>
+      </g>
+      <text x="194" y="158" text-anchor="middle" font-size="19" fill="#51635A">L1</text>
+      <text x="330" y="158" text-anchor="middle" font-size="19" fill="#51635A">L2</text>
+      <text x="466" y="158" text-anchor="middle" font-size="19" fill="#51635A">L3</text>
+      <text x="602" y="158" text-anchor="middle" font-size="19" fill="#51635A">L4</text>
+      <text x="738" y="158" text-anchor="middle" font-size="19" fill="#B8690F" font-weight="700">L5</text>
+      <text x="874" y="158" text-anchor="middle" font-size="19" fill="#B8690F" font-weight="700">L6</text>
+      <text x="130" y="184" font-size="19" fill="#51635A">Questions per level. The two orange zeros are what the dashboard surfaced.</text>
+    </g>
+  </svg>
+
+  <h3 style="margin-top:16px">Six tests, run against production code</h3>
+  <table>
+    <tr><th>Test</th><th>Result</th><th style="text-align:right">Quality</th><th style="text-align:right">Latency</th></tr>
+    <tr><td>Promotion after 3 correct</td><td>level [1,&nbsp;1,&nbsp;2]</td><td class="num ok">10/10</td><td class="num">2.2 ms</td></tr>
+    <tr><td>Demotion after 2 misses</td><td>level [4,&nbsp;3]</td><td class="num ok">10/10</td><td class="num">&mdash;</td></tr>
+    <tr><td>AI draft (offline fallback)</td><td>4/4 valid, 0/4 translated</td><td class="num bad">4/10</td><td class="num">&lt;1 ms</td></tr>
+    <tr><td>Practice page &mdash; child's wait</td><td>HTTP 200</td><td class="num ok">10/10</td><td class="num">2.4 ms</td></tr>
+    <tr><td>Cross-tutor access by PK</td><td>404, 404, 0 rows</td><td class="num ok">10/10</td><td class="num">&mdash;</td></tr>
+    <tr><td>Dashboard + CSV report</td><td>13 rows = 13 attempts</td><td class="num ok">9/10</td><td class="num">1.6 ms</td></tr>
+  </table>
+  <div class="kv">
+    <div><div class="big">6/6</div><div class="lbl">evaluation tests passed</div></div>
+    <div><div class="big">65</div><div class="lbl">automated tests</div></div>
+    <div><div class="big" style="font-size:40px">0.09&ndash;0.41 s</div><div class="lbl">live page<br>response</div></div>
+  </div>
+</section>
+
+
+
+<section>
+  <h2><span class="n">5</span>Limitations &amp; Future Work</h2>
+  <h3>What does not work well</h3>
+  <ul>
+    <li><b>Translation quality is unverified.</b> We validate that a translation <i>exists</i>, not that
+      it is <i>good</i> &mdash; none of the team reads all four languages. The tutor is the only check.</li>
+    <li><b>The offline fallback is weak.</b> Without an API key it writes recognition questions, not
+      comprehension ones, and no translations &mdash; scored 4/10 against the model's 9/10.</li>
+    <li><b>No rate limiting</b> on the assistant; a logged-in tutor could spend the API quota in a loop.</li>
+    <li><b>SQLite serialises writes</b> and the practice loop is write-heavy: one row per answer.</li>
+  </ul>
+  <h3>Next</h3>
+  <ul>
+    <li><b>Flag-this-translation</b> &mdash; let tutors who read Bengali and Gujarati correct the bank for everyone.</li>
+    <li><b>Postgres</b> before anything else at scale: at 10,000 daily users (~80,000 writes/day) it is the
+      first thing to break, not CPU and not the AI.</li>
+    <li><b>Cache repeat drafts</b>, add per-tutor throttling, and build the audio playback button that is
+      in our wireframes and is not built.</li>
+  </ul>
+  <div class="warnbox">
+    <b>Market ready?</b> Not yet &mdash; ready for a supervised pilot. The loop, privacy model and
+    deployment are real; translation assurance and multi-tenant scale are not.
+  </div>
+</section>
+
+</div>
+</div>
+
+<section class="band">
+  <h2><span class="n">&#9654;</span>The application, running</h2>
+  <div class="shots">
+    <figure>
+      <img src="img/shot-practice.png" alt="Practice session: one question, four answer choices, instruction line in the child's home language.">
+      <figcaption><b>The child's screen.</b> One question, four choices, and the instruction line repeated in the child's home language.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/shot-ai.png" alt="AI lesson draft awaiting tutor review before it is saved to the lesson bank.">
+      <figcaption><b>Every AI draft is reviewed.</b> The tutor edits before saving &mdash; shown here with no API key, so the labelled offline fallback drafted it instead.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/shot-summary.png" alt="Session summary naming the levels the lesson bank could not supply, with the level actually served on each question.">
+      <figcaption><b>The fix, made visible.</b> The summary names the levels the bank could not supply, tags each question with the level actually served, and links the tutor to the lesson that is missing.</figcaption>
+    </figure>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="qr"><svg preserveAspectRatio="xMidYMid meet" width="31mm" height="31mm" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM11,1H12V2H11zM12,1H13V2H12zM13,1H14V2H13zM16,1H17V2H16zM17,1H18V2H17zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM9,2H10V3H9zM11,2H12V3H11zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM14,3H15V4H14zM15,3H16V4H15zM16,3H17V4H16zM19,3H20V4H19zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM13,4H14V5H13zM18,4H19V5H18zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM10,5H11V6H10zM12,5H13V6H12zM13,5H14V6H13zM14,5H15V6H14zM18,5H19V6H18zM20,5H21V6H20zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM12,6H13V7H12zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM9,8H10V9H9zM10,8H11V9H10zM14,8H15V9H14zM15,8H16V9H15zM18,8H19V9H18zM19,8H20V9H19zM21,8H22V9H21zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM8,9H9V10H8zM12,9H13V10H12zM14,9H15V10H14zM15,9H16V10H15zM18,9H19V10H18zM19,9H20V10H19zM23,9H24V10H23zM26,9H27V10H26zM28,9H29V10H28zM29,9H30V10H29zM1,10H2V11H1zM2,10H3V11H2zM3,10H4V11H3zM4,10H5V11H4zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM29,10H30V11H29zM1,11H2V12H1zM4,11H5V12H4zM5,11H6V12H5zM6,11H7V12H6zM7,11H8V12H7zM9,11H10V12H9zM10,11H11V12H10zM11,11H12V12H11zM12,11H13V12H12zM15,11H16V12H15zM17,11H18V12H17zM19,11H20V12H19zM22,11H23V12H22zM24,11H25V12H24zM27,11H28V12H27zM28,11H29V12H28zM1,12H2V13H1zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM11,12H12V13H11zM12,12H13V13H12zM14,12H15V13H14zM15,12H16V13H15zM22,12H23V13H22zM23,12H24V13H23zM25,12H26V13H25zM29,12H30V13H29zM3,13H4V14H3zM4,13H5V14H4zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM11,13H12V14H11zM12,13H13V14H12zM13,13H14V14H13zM16,13H17V14H16zM17,13H18V14H17zM18,13H19V14H18zM21,13H22V14H21zM26,13H27V14H26zM27,13H28V14H27zM3,14H4V15H3zM12,14H13V15H12zM13,14H14V15H13zM14,14H15V15H14zM17,14H18V15H17zM23,14H24V15H23zM27,14H28V15H27zM28,14H29V15H28zM29,14H30V15H29zM2,15H3V16H2zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM8,15H9V16H8zM10,15H11V16H10zM11,15H12V16H11zM13,15H14V16H13zM15,15H16V16H15zM17,15H18V16H17zM18,15H19V16H18zM20,15H21V16H20zM21,15H22V16H21zM23,15H24V16H23zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM5,16H6V17H5zM9,16H10V17H9zM13,16H14V17H13zM14,16H15V17H14zM16,16H17V17H16zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM24,16H25V17H24zM25,16H26V17H25zM28,16H29V17H28zM1,17H2V18H1zM3,17H4V18H3zM5,17H6V18H5zM6,17H7V18H6zM7,17H8V18H7zM9,17H10V18H9zM10,17H11V18H10zM13,17H14V18H13zM19,17H20V18H19zM20,17H21V18H20zM21,17H22V18H21zM25,17H26V18H25zM26,17H27V18H26zM28,17H29V18H28zM2,18H3V19H2zM3,18H4V19H3zM4,18H5V19H4zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM16,18H17V19H16zM18,18H19V19H18zM24,18H25V19H24zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM1,19H2V20H1zM3,19H4V20H3zM4,19H5V20H4zM7,19H8V20H7zM10,19H11V20H10zM12,19H13V20H12zM16,19H17V20H16zM17,19H18V20H17zM18,19H19V20H18zM21,19H22V20H21zM23,19H24V20H23zM24,19H25V20H24zM25,19H26V20H25zM27,19H28V20H27zM4,20H5V21H4zM5,20H6V21H5zM6,20H7V21H6zM9,20H10V21H9zM11,20H12V21H11zM18,20H19V21H18zM19,20H20V21H19zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM27,20H28V21H27zM2,21H3V22H2zM3,21H4V22H3zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM10,21H11V22H10zM14,21H15V22H14zM17,21H18V22H17zM18,21H19V22H18zM19,21H20V22H19zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM26,21H27V22H26zM27,21H28V22H27zM9,22H10V23H9zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM17,22H18V23H17zM18,22H19V23H18zM21,22H22V23H21zM25,22H26V23H25zM26,22H27V23H26zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM17,23H18V24H17zM18,23H19V24H18zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM28,23H29V24H28zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM11,24H12V25H11zM13,24H14V25H13zM19,24H20V25H19zM21,24H22V25H21zM25,24H26V25H25zM26,24H27V25H26zM28,24H29V25H28zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM10,25H11V26H10zM11,25H12V26H11zM12,25H13V26H12zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM19,25H20V26H19zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM27,25H28V26H27zM28,25H29V26H28zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM11,26H12V27H11zM12,26H13V27H12zM13,26H14V27H13zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM20,26H21V27H20zM22,26H23V27H22zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM9,27H10V28H9zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM19,27H20V28H19zM21,27H22V28H21zM24,27H25V28H24zM27,27H28V28H27zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM11,28H12V29H11zM14,28H15V29H14zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM26,28H27V29H26zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM10,29H11V30H10zM14,29H15V30H14zM17,29H18V30H17zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM28,29H29V30H28z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div>
+  <div class="lab"><b>Code</b><br>github.com/Shreenjoy/ReadUp<br><span style="font-size:20px">Django &middot; 65 tests &middot; MIT-style coursework repo</span></div>
+  <div class="qr"><svg preserveAspectRatio="xMidYMid meet" width="31mm" height="31mm" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM10,1H11V2H10zM11,1H12V2H11zM15,1H16V2H15zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM13,2H14V3H13zM17,2H18V3H17zM19,2H20V3H19zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM11,3H12V4H11zM13,3H14V4H13zM15,3H16V4H15zM16,3H17V4H16zM18,3H19V4H18zM19,3H20V4H19zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM10,4H11V5H10zM14,4H15V5H14zM17,4H18V5H17zM19,4H20V5H19zM20,4H21V5H20zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM12,5H13V6H12zM13,5H14V6H13zM18,5H19V6H18zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM12,6H13V7H12zM16,6H17V7H16zM17,6H18V7H17zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM11,8H12V9H11zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM20,8H21V9H20zM21,8H22V9H21zM1,9H2V10H1zM4,9H5V10H4zM6,9H7V10H6zM7,9H8V10H7zM9,9H10V10H9zM10,9H11V10H10zM12,9H13V10H12zM13,9H14V10H13zM15,9H16V10H15zM17,9H18V10H17zM20,9H21V10H20zM22,9H23V10H22zM24,9H25V10H24zM3,10H4V11H3zM4,10H5V11H4zM5,10H6V11H5zM8,10H9V11H8zM10,10H11V11H10zM11,10H12V11H11zM12,10H13V11H12zM13,10H14V11H13zM14,10H15V11H14zM16,10H17V11H16zM17,10H18V11H17zM18,10H19V11H18zM19,10H20V11H19zM21,10H22V11H21zM23,10H24V11H23zM26,10H27V11H26zM29,10H30V11H29zM1,11H2V12H1zM2,11H3V12H2zM3,11H4V12H3zM5,11H6V12H5zM7,11H8V12H7zM8,11H9V12H8zM9,11H10V12H9zM11,11H12V12H11zM13,11H14V12H13zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM18,11H19V12H18zM20,11H21V12H20zM22,11H23V12H22zM25,11H26V12H25zM26,11H27V12H26zM27,11H28V12H27zM28,11H29V12H28zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM10,12H11V13H10zM11,12H12V13H11zM12,12H13V13H12zM14,12H15V13H14zM17,12H18V13H17zM19,12H20V13H19zM24,12H25V13H24zM27,12H28V13H27zM28,12H29V13H28zM2,13H3V14H2zM4,13H5V14H4zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM9,13H10V14H9zM11,13H12V14H11zM13,13H14V14H13zM15,13H16V14H15zM16,13H17V14H16zM17,13H18V14H17zM18,13H19V14H18zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM1,14H2V15H1zM2,14H3V15H2zM4,14H5V15H4zM5,14H6V15H5zM9,14H10V15H9zM11,14H12V15H11zM12,14H13V15H12zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM20,14H21V15H20zM21,14H22V15H21zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM7,15H8V16H7zM8,15H9V16H8zM9,15H10V16H9zM13,15H14V16H13zM14,15H15V16H14zM15,15H16V16H15zM18,15H19V16H18zM19,15H20V16H19zM23,15H24V16H23zM25,15H26V16H25zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM1,16H2V17H1zM2,16H3V17H2zM3,16H4V17H3zM4,16H5V17H4zM9,16H10V17H9zM13,16H14V17H13zM16,16H17V17H16zM17,16H18V17H17zM18,16H19V17H18zM20,16H21V17H20zM22,16H23V17H22zM24,16H25V17H24zM26,16H27V17H26zM28,16H29V17H28zM1,17H2V18H1zM2,17H3V18H2zM5,17H6V18H5zM7,17H8V18H7zM9,17H10V18H9zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM14,17H15V18H14zM16,17H17V18H16zM18,17H19V18H18zM21,17H22V18H21zM28,17H29V18H28zM3,18H4V19H3zM6,18H7V19H6zM8,18H9V19H8zM12,18H13V19H12zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM29,18H30V19H29zM1,19H2V20H1zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM8,19H9V20H8zM9,19H10V20H9zM12,19H13V20H12zM13,19H14V20H13zM15,19H16V20H15zM21,19H22V20H21zM22,19H23V20H22zM24,19H25V20H24zM25,19H26V20H25zM28,19H29V20H28zM29,19H30V20H29zM5,20H6V21H5zM10,20H11V21H10zM12,20H13V21H12zM15,20H16V21H15zM18,20H19V21H18zM19,20H20V21H19zM21,20H22V21H21zM22,20H23V21H22zM28,20H29V21H28zM29,20H30V21H29zM1,21H2V22H1zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM13,21H14V22H13zM16,21H17V22H16zM17,21H18V22H17zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM9,22H10V23H9zM10,22H11V23H10zM11,22H12V23H11zM13,22H14V23H13zM15,22H16V23H15zM17,22H18V23H17zM18,22H19V23H18zM19,22H20V23H19zM21,22H22V23H21zM25,22H26V23H25zM27,22H28V23H27zM28,22H29V23H28zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM11,23H12V24H11zM12,23H13V24H12zM13,23H14V24H13zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM28,23H29V24H28zM1,24H2V25H1zM7,24H8V25H7zM9,24H10V25H9zM12,24H13V25H12zM13,24H14V25H13zM15,24H16V25H15zM21,24H22V25H21zM25,24H26V25H25zM26,24H27V25H26zM27,24H28V25H27zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM10,25H11V26H10zM13,25H14V26H13zM17,25H18V26H17zM18,25H19V26H18zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM29,25H30V26H29zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM14,26H15V27H14zM18,26H19V27H18zM20,26H21V27H20zM23,26H24V27H23zM24,26H25V27H24zM25,26H26V27H25zM26,26H27V27H26zM27,26H28V27H27zM28,26H29V27H28zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM12,27H13V28H12zM13,27H14V28H13zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM21,27H22V28H21zM22,27H23V28H22zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM10,28H11V29H10zM12,28H13V29H12zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM25,28H26V29H25zM28,28H29V29H28zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM12,29H13V30H12zM13,29H14V30H13zM16,29H17V30H16zM18,29H19V30H18zM19,29H20V30H19zM21,29H22V30H21zM25,29H26V30H25zM28,29H29V30H28z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none" /></svg></div>
+  <div class="lab"><b>Live app</b><br>readup.pythonanywhere.com<br><span style="font-size:20px">sign in as <b>tutor</b> / <b>readup12345</b></span></div>
+  <div style="margin-left:auto; text-align:right; font-size:22px; color:#A9D9C4; line-height:1.4">
+    Pilot partner<br><b style="color:#fff; font-size:26px">Informed Empowerment</b><br>
+    <span style="font-size:20px">English tutoring for children aged 7&ndash;13</span>
+  </div>
+</footer>
+</body></html>
