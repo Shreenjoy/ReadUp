@@ -30,7 +30,7 @@
     <div class="panel big-number"><span class="label">Questions answered</span>
       <strong>{{ total_attempts }}</strong></div>
     <div class="panel big-number"><span class="label">Overall accuracy</span>
-      <strong>{% if overall_accuracy is not None %}{{ overall_accuracy|floatformat:0 }}%{% else %}—{% endif %}</strong></div>
+      <strong>{% if overall_accuracy is not None %}{% widthratio overall_accuracy 1 100 %}%{% else %}—{% endif %}</strong></div>
     <div class="panel big-number"><span class="label">Window</span>
       <strong>{{ days }} days</strong></div>
   </div>

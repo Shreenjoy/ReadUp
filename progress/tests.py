@@ -40,6 +40,11 @@ class ProgressTests(TestCase):
         self.assertEqual(data["attempts"], 6)
         self.assertAlmostEqual(data["overall_accuracy"], 0.5)
 
+    def test_the_dashboard_shows_accuracy_as_a_percentage(self):
+        """3 of 6 correct is 50%, not 1% -- the stored value is a fraction."""
+        response = self.client.get(reverse("progress:dashboard"))
+        self.assertContains(response, "50%")
+
     def test_the_api_requires_a_login(self):
         self.client.logout()
         self.assertEqual(self.client.get(reverse("progress:api")).status_code, 302)

@@ -22,7 +22,7 @@
   <div class="three">
     <div class="panel big-number">
       <span class="label">Accuracy</span>
-      <strong>{% if session.accuracy is not None %}{{ session.accuracy|floatformat:0 }}{% else %}—{% endif %}%</strong>
+      <strong>{% if session.accuracy is not None %}{% widthratio session.accuracy 1 100 %}%{% else %}—{% endif %}</strong>
     </div>
     <div class="panel big-number">
       <span class="label">Level</span>

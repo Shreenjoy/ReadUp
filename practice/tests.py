@@ -112,6 +112,16 @@ class SessionFlowTests(TestCase):
             self._answer(session, correct=False)
         self.assertEqual(session.attempts.last().level_after, 2)
 
+    def test_the_summary_shows_accuracy_as_a_percentage(self):
+        """All answers right is 100%, not 1% -- Session.accuracy is a fraction."""
+        self.client.get(reverse("practice:start", args=[self.student.pk]))
+        session = Session.objects.get()
+        for _ in range(4):
+            self._answer(session, correct=True)
+        response = self.client.get(reverse("practice:summary", args=[session.pk]))
+        self.assertContains(response, "100%")
+        self.assertNotContains(response, ">1%<")
+
     def test_a_session_ends_after_the_planned_number_of_questions(self):
         self.client.get(reverse("practice:start", args=[self.student.pk]))
         session = Session.objects.get()
