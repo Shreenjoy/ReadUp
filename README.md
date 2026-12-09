@@ -8,7 +8,7 @@ instructions can appear in Bengali, Hindi, Urdu or Gujarati so a child who is st
 English is not stuck on the directions.
 
 Built for INFO 490 (Project 2) by Team 5 — Shreenjoy Sengupta, Pranay Varanasi and
-Anishka Kharana — with [Informed Empowerment](https://informedempowerment.org) as the pilot
+Anishka Khurana — with [Informed Empowerment](https://informedempowerment.org) as the pilot
 partner.
 
 **Live: <https://readup.pythonanywhere.com>** — sign in as `tutor` / `readup12345`, or

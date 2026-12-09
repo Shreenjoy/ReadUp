@@ -1,6 +1,6 @@
 # ReadUp — 4-minute presentation script (240s)
 
-Team 5 — Shreenjoy Sengupta, Pranay Varanasi, Anishka Kharana · INFO 490.
+Team 5 — Shreenjoy Sengupta, Pranay Varanasi, Anishka Khurana · INFO 490.
 Spoken words in quotes. `[ ]` lines are what you do on screen.
 Pace ≈ 145 wpm. Total ≈ 545 spoken words, which leaves room to breathe.
 

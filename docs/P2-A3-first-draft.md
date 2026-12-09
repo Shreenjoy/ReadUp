@@ -1,6 +1,6 @@
 # P2-A3 — ReadUp first draft
 
-**Team 5** · Shreenjoy Sengupta, Pranay Varanasi, Anishka Kharana
+**Team 5** · Shreenjoy Sengupta, Pranay Varanasi, Anishka Khurana
 INFO 490 · University of Illinois Urbana-Champaign
 
 Repository: this repo. Run instructions in [README.md](../README.md), AI details in
@@ -44,7 +44,7 @@ submitted in P2-A2 still describe the product.
 
 **The team has changed.** P2-A2 was submitted by four members: Keshav Arya, Revaant Daga,
 Shreenjoy Sengupta and Pranay Varanasi. The team is now three: Shreenjoy Sengupta, Pranay
-Varanasi and Anishka Kharana. The four Django apps were originally scoped one per member; with
+Varanasi and Anishka Khurana. The four Django apps were originally scoped one per member; with
 three members they are split by feature area instead, and the roadmap below reflects the
 current allocation.
 
@@ -122,9 +122,9 @@ Status as of 16 November 2026. Final push due 8 December 2026.
 | **Database and APIs** | **Done.** Migrations committed; JSON API at `/progress/api/`; CSV export; search and filtering. Remaining: per-lesson JSON endpoint. | Pranay Varanasi | 24 Nov |
 | **AI integration** | **Working.** Drafting, validation, review-before-save and the full fallback chain are implemented and tested. Remaining: translation-quality flagging, caching repeat drafts, better math prompts. | Shreenjoy Sengupta | 30 Nov |
 | **Evaluation and testing** | **Partly done.** 58 automated tests pass. Remaining: the five-test evaluation table with latency and quality scores, two documented failure cases, and one before/after improvement. | Shreenjoy Sengupta | 1 Dec |
-| **Deployment** | **Done.** Live at <https://readup.pythonanywhere.com> with `DEBUG=False`, forced HTTPS and static files served. Cost and scalability write-up complete in `docs/P2-deployment.md`. | Anishka Kharana | Complete |
+| **Deployment** | **Done.** Live at <https://readup.pythonanywhere.com> with `DEBUG=False`, forced HTTPS and static files served. Cost and scalability write-up complete in `docs/P2-deployment.md`. | Anishka Khurana | Complete |
 | **Documentation** | **Mostly done.** README, README_AI and this document are written. Remaining: deployment notes, the cost comparison table, and the 3-minute demo video. | Pranay Varanasi, all | 7 Dec |
-| **Audio for instruction lines** | **Deferred from P2-A2.** In the wireframes, not built. | Anishka Kharana | 5 Dec, if time |
+| **Audio for instruction lines** | **Deferred from P2-A2.** In the wireframes, not built. | Anishka Khurana | 5 Dec, if time |
 
 **Known gaps we are not hiding.** Translation quality is unverified by anything except a
 tutor's eyes. Translation quality is unverified by anything except a tutor's eyes. The audio button
