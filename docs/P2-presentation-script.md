@@ -117,7 +117,7 @@ deployed site if the wifi is reliable; run locally if it is not.
 > engine moved to, so the adaptation is auditable, and the dashboard and the quiz engine can
 > never disagree about the same child.
 >
-> The AI is a hosted model — Llama 3.3 70B through Groq — and that's a measured choice, not a
+> The AI is a hosted model — Claude Opus 5.5 through the Anthropic API — and that's a measured choice, not a
 > default. Our deployment tier gives a hundred CPU-seconds a day for the whole account. A local
 > model would burn that in a few dozen lessons and take the site down. Drafting also isn't on
 > the child's critical path, so a few seconds of network latency is fine there when it wouldn't

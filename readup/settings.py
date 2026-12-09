@@ -154,8 +154,15 @@ LOGOUT_REDIRECT_URL = 'home'
 # 100 CPU-seconds per day for the whole account. Generation would exhaust it in a few dozen
 # lessons. See README_AI.md.
 AI_ENABLED = env.bool('AI_ENABLED', default=True)
-AI_API_KEY = env('GROQ_API_KEY', default='')
-AI_MODEL = env('AI_MODEL', default='llama-3.3-70b-versatile')
+
+# Two providers are supported. Whichever key is present decides, so a deployment switches
+# by setting a key and nothing else; ANTHROPIC_API_KEY wins if both are set.
+ANTHROPIC_API_KEY = env('ANTHROPIC_API_KEY', default='')
+GROQ_API_KEY = env('GROQ_API_KEY', default='')
+AI_PROVIDER = env('AI_PROVIDER', default='anthropic' if ANTHROPIC_API_KEY else 'groq')
+AI_API_KEY = ANTHROPIC_API_KEY if AI_PROVIDER == 'anthropic' else GROQ_API_KEY
+AI_MODEL = env('AI_MODEL', default=('claude-opus-5-5' if AI_PROVIDER == 'anthropic'
+                                    else 'llama-3.3-70b-versatile'))
 AI_BASE_URL = env('AI_BASE_URL', default='https://api.groq.com/openai/v1/chat/completions')
 AI_TIMEOUT_SECONDS = env.int('AI_TIMEOUT_SECONDS', default=30)
 AI_MAX_PASSAGE_CHARS = env.int('AI_MAX_PASSAGE_CHARS', default=4000)

@@ -27,7 +27,8 @@ Django view  lessons.views.lesson_draft
         ├── preprocessing ── validate_passage()      length limits, early rejection
         │                    estimate_level()        transparent readability heuristic
         ▼
-AI model  llama-3.3-70b-versatile via the Groq API   (JSON mode, temperature 0.3)
+AI model  claude-opus-5-5 via the Anthropic API      (structured outputs, JSON schema)
+          llama-3.3-70b-versatile via Groq           (alternative provider, JSON mode)
         │
         ▼
 postprocessing  _validate_draft()                    structural validation, bad questions dropped
@@ -60,16 +61,27 @@ flagged `ai_generated=True` so the bank shows which lessons were machine-drafted
 
 ## 3. Model selection, and why
 
-**Chosen: `llama-3.3-70b-versatile`, hosted, through the Groq API.**
+**Chosen: a hosted model. Two providers are supported and the key in `.env` picks one —
+`claude-opus-5-5` through the Anthropic API (the default when `ANTHROPIC_API_KEY` is set),
+or `llama-3.3-70b-versatile` through Groq.** The reasoning below is about *hosted versus
+local*, which is the decision that actually shaped the architecture; either provider
+satisfies it.
 
 | Factor | Reasoning |
 |---|---|
-| **Capability** | Needs instruction-following, reliable JSON, and genuine multilingual output in four Indic scripts. Small local models were not close on the translation requirement, which is a core product promise rather than a nice-to-have. |
+| **Capability** | Needs instruction-following, reliable JSON, and genuine multilingual output in four Indic scripts. The Anthropic path constrains the response with a JSON schema (`output_config.format`) so malformed output is rejected before it reaches our validator. Small local models were not close on the translation requirement, which is a core product promise rather than a nice-to-have. |
 | **Compute** | This is the decisive one. Our deployment target gives **100 CPU-seconds per day for the whole account**. A 2B local model costs several CPU-seconds per generation, so lesson drafting alone would exhaust the daily budget in a few dozen lessons and take the site down for every tutor. A hosted call costs us ~0 CPU: the work happens elsewhere. |
-| **Latency** | 2–6 seconds, which is acceptable **because of where it sits**. Drafting happens once, while an adult waits. It is never on a child's critical path — the practice session only reads rows already in the database, so a child never waits for a model. |
-| **Cost** | Groq's free tier covers our pilot volume. At roughly 1,200 input and 600 output tokens per draft, even paid rates put a semester of drafting in cents. |
+| **Latency** | 7.5–15.2 seconds on Claude Opus 5.5 (median 11.5 over three drafts); 2–6 seconds on Groq. Acceptable either way **because of where it sits**. Drafting happens once, while an adult waits. It is never on a child's critical path — the practice session only reads rows already in the database, so a child never waits for a model. |
+| **Cost** | At roughly 1,200 input and 1,300 output tokens per draft, Claude Opus 5.5 is about $0.03 a draft and `claude-haiku-5-5` about $0.0008; Groq's free tier covers our pilot volume outright. A semester of drafting is single-digit dollars either way. |
 | **Privacy** | Only tutor-authored passages leave the server. No child data is ever sent, which is what makes a hosted API acceptable here at all. Had the feature needed a child's history, we would have had to reconsider. |
 | **Scalability** | Drafting is bounded by the number of tutors, not the number of children, so it does not grow with usage the way session traffic does. |
+
+**On dependencies.** Both providers are plain HTTPS calls through `requests`, not a vendor
+SDK. That is a deployment decision, not a stylistic one: our free tier has no console in the
+deploy path, so a server-side `pip install` is not something the deploy script can do. Three
+packages in `requirements.txt` also means `pip install -r requirements.txt` on a clean clone
+stays fast and cannot break on a transitive pin. Measured on the live site, a draft costs
+**0 CPU-seconds** of our 100/day budget — the wait is network I/O, not compute.
 
 **Rejected: a local Hugging Face model.** Correct for privacy, wrong for this deployment — see
 the compute row. We had measured evidence of exactly this failure mode from earlier coursework

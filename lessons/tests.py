@@ -74,7 +74,7 @@ class LevelEstimateTests(TestCase):
         self.assertEqual(ai.estimate_level(""), 1)
 
 
-@override_settings(AI_ENABLED=True, AI_API_KEY="test-key")
+@override_settings(AI_ENABLED=True, AI_API_KEY="test-key", AI_PROVIDER="groq")
 class AssistantReliabilityTests(TestCase):
     """Every one of these must return a usable draft rather than raising."""
 
@@ -133,7 +133,7 @@ class AssistantReliabilityTests(TestCase):
         self.assertTrue(1 <= draft["level"] <= 6)
 
 
-@override_settings(AI_ENABLED=False, AI_API_KEY="")
+@override_settings(AI_ENABLED=False, AI_API_KEY="", AI_PROVIDER="groq")
 class OfflineModeTests(TestCase):
     def test_without_a_key_the_feature_still_produces_a_lesson(self):
         draft = ai.draft_lesson(PASSAGE)
@@ -225,3 +225,70 @@ class LessonBankTests(TestCase):
         response = self.client.get(reverse("lessons:list"))
         self.assertContains(response, "Coverage")
         self.assertTrue(response.context["has_gaps"])
+
+
+def fake_claude(payload=None, refusal=False):
+    """Shape a Claude Messages API response as requests would return it."""
+    response = mock.Mock()
+    response.raise_for_status.return_value = None
+    response.json.return_value = {
+        "stop_reason": "refusal" if refusal else "end_turn",
+        "content": [{"type": "text",
+                     "text": __import__("json").dumps(payload or GOOD_DRAFT)}],
+    }
+    return response
+
+
+@override_settings(AI_ENABLED=True, AI_API_KEY="test-key", AI_PROVIDER="anthropic",
+                   AI_MODEL="claude-opus-5-5")
+class AnthropicProviderTests(TestCase):
+    """The Claude branch must honour the same contract as the Groq one."""
+
+    def test_a_good_response_is_used(self):
+        with mock.patch("requests.post", return_value=fake_claude()) as post:
+            draft = ai.draft_lesson(PASSAGE)
+        self.assertEqual(draft["source"], "ai")
+        self.assertEqual(len(draft["questions"]), 1)
+        self.assertEqual(post.call_args.args[0], ai.ANTHROPIC_URL)
+
+    def test_the_request_is_shaped_for_the_messages_api(self):
+        """No temperature -- current models reject sampling parameters with a 400."""
+        with mock.patch("requests.post", return_value=fake_claude()) as post:
+            ai.draft_lesson(PASSAGE)
+        body = post.call_args.kwargs["json"]
+        headers = post.call_args.kwargs["headers"]
+        self.assertNotIn("temperature", body)
+        self.assertIn("max_tokens", body)
+        self.assertEqual(body["model"], "claude-opus-5-5")
+        self.assertEqual(body["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual(headers["anthropic-version"], ai.ANTHROPIC_VERSION)
+        self.assertTrue(headers["Authorization"].startswith("Bearer "))
+
+    def test_a_refusal_falls_back_instead_of_failing(self):
+        with mock.patch("requests.post", return_value=fake_claude(refusal=True)):
+            draft = ai.draft_lesson(PASSAGE)
+        self.assertEqual(draft["source"], "offline")
+        self.assertTrue(draft["note"])
+
+    def test_a_timeout_falls_back_instead_of_failing(self):
+        with mock.patch("requests.post", side_effect=requests.Timeout()):
+            draft = ai.draft_lesson(PASSAGE)
+        self.assertEqual(draft["source"], "offline")
+
+    def test_a_malformed_question_is_still_dropped(self):
+        broken = {"title": "T", "level": 2, "questions": [
+            dict(GOOD_DRAFT["questions"][0], choices=[{"text": "only one", "is_correct": True}])]}
+        with mock.patch("requests.post", return_value=fake_claude(broken)):
+            draft = ai.draft_lesson(PASSAGE)
+        self.assertEqual(draft["source"], "offline")
+
+    def test_the_groq_endpoint_is_never_called(self):
+        with mock.patch("requests.post", return_value=fake_claude()) as post:
+            ai.draft_lesson(PASSAGE)
+        self.assertNotIn("groq", post.call_args.args[0])
+
+    def test_the_schema_has_no_integer_bounds(self):
+        """Structured outputs reject minimum/maximum on integers (a real 400 we hit)."""
+        level = ai.DRAFT_SCHEMA["properties"]["level"]
+        self.assertNotIn("minimum", level)
+        self.assertNotIn("maximum", level)

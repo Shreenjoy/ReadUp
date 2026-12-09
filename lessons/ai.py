@@ -45,6 +45,17 @@ class DraftError(Exception):
     """Raised only for input the user can fix; never for service failures."""
 
 
+class AssistantUnavailable(Exception):
+    """The provider answered, but not with something usable (e.g. a safety decline)."""
+
+
+# Both providers are plain HTTPS calls through `requests`, which keeps the dependency list
+# to three packages and means the deployment target needs no interactive shell to install an
+# SDK -- our free tier has a 100 CPU-second budget and no console in the deploy path.
+ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
+ANTHROPIC_VERSION = "2026-10-21"
+
+
 def validate_passage(text):
     """Reject input the model cannot do anything useful with, before spending a call."""
     text = (text or "").strip()
@@ -101,6 +112,89 @@ Material:
 """
 
 
+# The assistant's output is validated structurally by _validate_draft either way, so the
+# JSON schema below is a first line of defence, not the only one.
+DRAFT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "title": {"type": "string"},
+        # No minimum/maximum: structured outputs reject range keywords on integers,
+        # and _validate_draft clamps the level to MIN_LEVEL..MAX_LEVEL regardless.
+        "level": {"type": "integer"},
+        "questions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "prompt": {"type": "string"},
+                    "choices": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"text": {"type": "string"},
+                                           "is_correct": {"type": "boolean"}},
+                            "required": ["text", "is_correct"],
+                            "additionalProperties": False,
+                        },
+                    },
+                    "instructions": {
+                        "type": "object",
+                        "properties": {code: {"type": "string"} for code in
+                                       ("bn", "hi", "ur", "gu")},
+                        "required": ["bn", "hi", "ur", "gu"],
+                        "additionalProperties": False,
+                    },
+                },
+                "required": ["prompt", "choices", "instructions"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["title", "level", "questions"],
+    "additionalProperties": False,
+}
+
+
+def _request_anthropic(prompt):
+    """Claude via the Messages API. Returns the raw JSON string, unvalidated.
+
+    No temperature: current models reject sampling parameters with a 400. The response is
+    constrained by DRAFT_SCHEMA, so the first text block is valid JSON of that shape.
+    """
+    response = requests.post(
+        ANTHROPIC_URL,
+        json={"model": settings.AI_MODEL,
+              "max_tokens": 4096,
+              "messages": [{"role": "user", "content": prompt}],
+              "output_config": {"format": {"type": "json_schema",
+                                           "schema": DRAFT_SCHEMA}}},
+        headers={"Authorization": f"Bearer {settings.AI_API_KEY}",
+                 "anthropic-version": ANTHROPIC_VERSION,
+                 "content-type": "application/json"},
+        timeout=settings.AI_TIMEOUT_SECONDS)
+    response.raise_for_status()
+    body = response.json()
+    # A safety decline is a service failure from this app's point of view: the tutor still
+    # gets a usable draft, labelled offline, rather than an error page.
+    if body.get("stop_reason") == "refusal":
+        raise AssistantUnavailable("the assistant declined this passage")
+    return next(b["text"] for b in body["content"] if b["type"] == "text")
+
+
+def _request_groq(prompt):
+    """Groq's OpenAI-compatible endpoint. Returns the raw JSON string, unvalidated."""
+    response = requests.post(
+        settings.AI_BASE_URL,
+        json={"model": settings.AI_MODEL,
+              "messages": [{"role": "user", "content": prompt}],
+              "temperature": 0.3,
+              "response_format": {"type": "json_object"}},
+        headers={"Authorization": f"Bearer {settings.AI_API_KEY}"},
+        timeout=settings.AI_TIMEOUT_SECONDS)
+    response.raise_for_status()
+    return response.json()["choices"][0]["message"]["content"]
+
+
 def draft_lesson(passage, skill=Skill.READING, level=None, n_questions=4):
     """Draft a lesson. Always returns a dict; never raises for a service failure.
 
@@ -114,24 +208,21 @@ def draft_lesson(passage, skill=Skill.READING, level=None, n_questions=4):
     if not is_configured():
         return draft_offline(passage, skill, level, n_questions,
                              note="No AI key is configured, so this is a rule-based draft.")
+    prompt = PROMPT.format(n=n_questions, skill=Skill(skill).label.lower(),
+                           level=level, passage=passage)
     try:
-        payload = {
-            "model": settings.AI_MODEL,
-            "messages": [{"role": "user", "content": PROMPT.format(
-                n=n_questions, skill=Skill(skill).label.lower(), level=level, passage=passage)}],
-            "temperature": 0.3,
-            "response_format": {"type": "json_object"},
-        }
-        response = requests.post(
-            settings.AI_BASE_URL, json=payload,
-            headers={"Authorization": f"Bearer {settings.AI_API_KEY}"},
-            timeout=settings.AI_TIMEOUT_SECONDS)
-        response.raise_for_status()
-        content = response.json()["choices"][0]["message"]["content"]
+        if settings.AI_PROVIDER == "anthropic":
+            content = _request_anthropic(prompt)
+        else:
+            content = _request_groq(prompt)
         draft = _validate_draft(json.loads(content), level)
         draft["source"] = "ai"
         draft["note"] = ""
         return draft
+    except AssistantUnavailable as exc:
+        logger.warning("lesson assistant unusable: %s", exc)
+        return draft_offline(passage, skill, level, n_questions,
+                             note="The assistant could not be reached, so this is a rule-based draft.")
     except requests.Timeout:
         return draft_offline(passage, skill, level, n_questions,
                              note="The assistant timed out, so this is a rule-based draft.")

@@ -77,8 +77,9 @@ Copy `.env.example` to `.env`. `.env` is git-ignored and must never be committed
 | `SECRET_KEY` | yes | Django signing key. Any long random string for local work. |
 | `DEBUG` | no | `True` locally, `False` in production. |
 | `ALLOWED_HOSTS` | in production | Comma-separated hostnames. |
-| `GROQ_API_KEY` | **no** | Enables the AI authoring assistant. **Without it the app still works** — lesson drafting falls back to a built-in rule-based generator and says so on screen. |
-| `AI_MODEL` | no | Defaults to `llama-3.3-70b-versatile`. |
+| `ANTHROPIC_API_KEY` | **no** | Enables the AI authoring assistant using Claude. Takes precedence if both keys are set. |
+| `GROQ_API_KEY` | **no** | Enables the assistant using Groq instead. **Without either key the app still works** — lesson drafting falls back to a built-in rule-based generator and says so on screen. |
+| `AI_MODEL` | no | Defaults to `claude-opus-5-5` with an Anthropic key, or `llama-3.3-70b-versatile` with a Groq key. |
 | `AI_ENABLED` | no | Set `False` to force the offline path, which is how the fallback is tested. |
 
 ### Database

@@ -144,7 +144,7 @@
   </svg>
 
   <h3 style="margin-top:20px">AI integration &mdash; lesson authoring, off the child's path</h3>
-  <svg viewBox="0 0 980 260" style="width:100%; height:auto; margin-top:8px" aria-label="AI flow: tutor pastes a passage, it is validated, sent to a hosted Llama model, structurally validated, reviewed by the tutor, then saved to the lesson bank.">
+  <svg viewBox="0 0 980 260" style="width:100%; height:auto; margin-top:8px" aria-label="AI flow: tutor pastes a passage, it is validated, sent to a hosted Claude model, structurally validated, reviewed by the tutor, then saved to the lesson bank.">
     <defs><marker id="b" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto">
       <path d="M0,0 L11,4 L0,8 z" fill="#B8690F"/></marker></defs>
     <g font-family="Nunito Sans" font-size="20">
@@ -158,9 +158,9 @@
       <text x="267" y="92" text-anchor="middle" font-size="18" fill="#51635A">readability prior</text>
 
       <rect x="372" y="16" width="202" height="94" rx="11" fill="#16241D" stroke="#16241D" stroke-width="3"/>
-      <text x="473" y="46" text-anchor="middle" fill="#fff" font-weight="700" font-size="19">Llama 3.3 70B</text>
-      <text x="473" y="72" text-anchor="middle" fill="#A9D9C4" font-size="15">hosted API &middot; JSON mode</text>
-      <text x="473" y="96" text-anchor="middle" fill="#A9D9C4" font-size="17">2&ndash;6 s</text>
+      <text x="473" y="46" text-anchor="middle" fill="#fff" font-weight="700" font-size="19">Claude Opus 5.5</text>
+      <text x="473" y="72" text-anchor="middle" fill="#A9D9C4" font-size="15">hosted &middot; JSON schema</text>
+      <text x="473" y="96" text-anchor="middle" fill="#A9D9C4" font-size="17">8&ndash;15 s</text>
 
       <rect x="600" y="26" width="166" height="74" rx="11" fill="#fff" stroke="#16241D" stroke-width="3"/>
       <text x="683" y="50" text-anchor="middle" font-weight="700">Validate</text>
@@ -222,7 +222,7 @@
   <b>python manage.py evaluate</b>. Latency is the median of five runs.</p>
 
   <h3>Where the time actually goes</h3>
-  <svg viewBox="0 0 980 250" style="width:100%; height:auto" aria-label="Log-scale bar chart: adaptive decision 2.2 ms, practice page 2.4 ms, dashboard 1.6 ms, AI lesson drafting 2000 to 6000 ms.">
+  <svg viewBox="0 0 980 250" style="width:100%; height:auto" aria-label="Log-scale bar chart: adaptive decision 2.2 ms, practice page 2.4 ms, dashboard 1.6 ms, AI lesson drafting 7500 to 15200 ms.">
     <g font-family="Nunito Sans" font-size="21">
       <line x1="300" y1="14" x2="300" y2="196" stroke="#CFD9D2" stroke-width="2"/>
       <line x1="470" y1="14" x2="470" y2="196" stroke="#CFD9D2" stroke-width="2"/>
@@ -241,9 +241,9 @@
       <text x="286" y="144" text-anchor="end" font-weight="700">Practice page</text>
       <rect x="300" y="124" width="64" height="26" fill="#1B6B50"/><text x="374" y="144" font-size="19" fill="#51635A">2.4 ms</text>
       <text x="286" y="184" text-anchor="end" font-weight="700" fill="#B8690F">AI lesson draft</text>
-      <rect x="300" y="164" width="632" height="26" fill="#B8690F"/><text x="616" y="183" font-size="18" fill="#fff" font-weight="700">2&ndash;6 s &mdash; a tutor waits, never the child</text>
+      <rect x="300" y="164" width="632" height="26" fill="#B8690F"/><text x="606" y="183" font-size="18" fill="#fff" font-weight="700">8&ndash;15 s &mdash; a tutor waits, never the child</text>
 
-      <text x="300" y="228" font-size="19" fill="#51635A">Log scale. The child's wait is three orders of magnitude below the model's.</text>
+      <text x="300" y="228" font-size="19" fill="#51635A">Log scale. The child's wait is four orders of magnitude below the model's.</text>
     </g>
   </svg>
 
